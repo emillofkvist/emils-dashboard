@@ -276,7 +276,7 @@ async function fetchStocks() {
         if (r.ok) {
             const data = await r.json();
             const ageMs = Date.now() - new Date(data.updated).getTime();
-            if (data.stocks && ageMs < 2 * 3600 * 1000) {
+            if (data.stocks && ageMs < 10 * 3600 * 1000) {
                 data.stocks.forEach((s, i) => {
                     if (s.error) {
                         document.querySelectorAll('.stock-item')[i].innerHTML = `
@@ -372,7 +372,7 @@ async function fetchCalendar() {
         if (r.ok) {
             const data = await r.json();
             const ageMs = Date.now() - new Date(data.updated).getTime();
-            if (data.events && ageMs < 2 * 3600 * 1000) {
+            if (data.events && ageMs < 10 * 3600 * 1000) {
                 renderCalendarEvents(calendarEventsFromJson(data.events));
                 return;
             }
@@ -656,7 +656,7 @@ async function fetchKoenigsegg() {
             if (r.ok) {
                 const data = await r.json();
                 const ageMs = Date.now() - new Date(data.updated).getTime();
-                if (data.items && data.items.length > 0 && ageMs < 2 * 3600 * 1000) {
+                if (data.items && data.items.length > 0 && ageMs < 10 * 3600 * 1000) {
                     data.items.slice(0, CONFIG.maxKoenigseggNews).forEach(it => {
                         news.push({ title: it.title, source: it.source, link: it.link, date: new Date(it.pubDate) });
                     });
