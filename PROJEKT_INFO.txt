@@ -103,6 +103,29 @@ CORS-PROXYER
 
 SENASTE ÄNDRINGAR
 -----------------
+  2026-11-30 (övervakningskontroll + git-fix)
+  - GIT-FYND: HEAD var detached från refs/heads/master; local master stod på 63cb92e
+    (19 commits bakom detached HEAD vid 9a7fcf8). Samma mönster som föregående körningar.
+    Fix: git branch -f master HEAD + git checkout master. master nu på 9a7fcf8.
+  - API-STATUS:
+    ✅ SMHI snow1g/v1: 200 OK, air_temperature=0.4°C, wind_speed=3.0, symbol_code=6 (Mulet)
+    ✅ elprisetjustnu.se SE4: 200 OK, 96 poster (kvartstaxor), SEK_per_kWh=1.49867
+    ✅ data/stocks.json: GitHub Actions OK, updated=2026-11-30T01:54:42Z (alla 4 aktier OK)
+    ✅ data/calendar.json: GitHub Actions OK, updated=2026-11-30T01:54:44Z, 15 händelser
+    ✅ data/bonnie-lunch.json: GitHub Actions OK, updated=2026-11-30T01:54:45Z, 15 dagar
+    ✅ data/koenigsegg.json: GitHub Actions OK, updated=2026-11-30T01:54:46Z, 100 nyheter
+    ✅ SVT Nyheter RSS (via rss2json): status=ok, 10 items bekräftade
+    ✅ DN RSS (via rss2json): status=ok, 10 items bekräftade
+    ✅ TechCrunch AI RSS (via rss2json): status=ok, 10 items bekräftade
+    ✅ The Verge AI Atom (via rss2json): status=ok, 10 items bekräftade
+    ✅ Macworld.se RSS (via rss2json): status=ok, 10 items bekräftade
+    ❌ rss2json Koenigsegg (Google News): rate-limitad ("The feed host is rate limiting requests")
+       Påverkas EJ av dashboarden – primär källa data/koenigsegg.json (GitHub Actions, 100 items) OK.
+    ❌ api.allorigins.win: timeout (nere sedan nov 2026, känt)
+  - Trend: Oförändrad. GitHub Actions-pipeline fungerar utmärkt (alla 4 datafiler
+    uppdaterade 01:54 UTC). rss2json håller alla nyhetskällor vid liv. Inga nya fel.
+    Inga kodändringar nödvändiga.
+
   2026-11-29 (övervakningskontroll + kodfix: freshness-tröskel höjd)
   - GIT-FYND: HEAD var detached från refs/heads/master; local master stod på 63cb92e
     (5 commits bakom detached HEAD vid afce9f9). Samma mönster som föregående körningar.
