@@ -103,6 +103,40 @@ CORS-PROXYER
 
 SENASTE ÄNDRINGAR
 -----------------
+  2026-12-02 (övervakningskontroll + kodfix: fetchText-optimering)
+  - GIT-FYND: HEAD var detached från refs/heads/master; local master stod 2 commits bakom
+    detached HEAD (e11f0c5). Samma mönster som föregående körningar.
+    Fix: git branch -f master HEAD + git checkout master. master nu på e11f0c5.
+  - API-STATUS:
+    ✅ SMHI snow1g/v1: 200 OK, air_temperature=4°C, wind_speed=6, symbol_code=6, timeSeries=82
+    ✅ elprisetjustnu.se SE4: 200 OK, 96 poster (kvartstaxor), SEK_per_kWh=1.36974
+    ✅ data/stocks.json: GitHub Actions OK, updated=2026-12-01T19:08:17Z (7.5h gammal, inom 10h)
+    ✅ data/calendar.json: GitHub Actions OK, updated=2026-12-01T19:08:20Z, 14 händelser
+    ✅ data/bonnie-lunch.json: GitHub Actions OK, updated=2026-12-01T19:08:21Z, 15 dagar
+    ✅ data/koenigsegg.json: GitHub Actions OK, updated=2026-12-01T19:08:22Z, 69 nyheter
+    ✅ SVT Nyheter RSS (via rss2json): status=ok, 10 items bekräftade
+    ✅ DN RSS (via rss2json): status=ok, 10 items bekräftade
+    ✅ TechCrunch AI RSS (via rss2json): status=ok, 10 items bekräftade
+    ✅ The Verge AI Atom (via rss2json): status=ok, 10 items bekräftade
+    ✅ Macworld.se RSS (via rss2json): status=ok, 10 items bekräftade
+    ❌ rss2json Koenigsegg (Google News): rate-limitad från sandbox (testningsartefakt)
+       Påverkas EJ av dashboarden – primär källa data/koenigsegg.json (GitHub Actions, 69 items) OK.
+    ❌ api.allorigins.win /get + /raw: timeout 10s (bekräftat nere dec 2026, känt)
+    ❌ cors.eu.org: HTTP 429 fast-fail ~0.8s (bekräftat nere dec 2026, känt)
+  - PRESTANDAPROBLEM: allorigins /get (5s timeout, nere sedan nov 2026) låg som steg 1 i
+    fetchText()-kedjan. Varje RSS-anrop väntade i onödan 5s på en död proxy innan det föll
+    till allorigins /raw (5s till), sedan cors.eu.org (0.8s), sedan rss2json (0.2s).
+    Worst-case extra fördröjning per nyhetsfeed: ~10.8s. Med 2 sekventiella feeds i
+    fetchNews() (SVT→DN) = 21.6s onödig väntan. Samma för fetchAiNews() och fetchMacworld().
+  - KODÄNDRING: dashboard.js v20→v21 – fetchText() omstrukturerad:
+    + allorigins /get borttaget (nere i 3+ veckor, ingen förbättring i sikte)
+    + allorigins /raw timeout sänkt 5s→3s (sparar 2s per anrop när tjänsten är nere)
+    + rss2json flyttat från steg 4→steg 2 (pålitligast för RSS, 0.2s svarstid)
+    + cors.eu.org behålls som steg 3 (kan fungera från privat webbläsare-IP)
+    Ny worst-case fördröjning per feed: 3s (allorigins /raw timeout) + 0.2s (rss2json) = 3.2s
+    fetchICalText(): allorigins /get borttaget (steg 2 av 3 → steg 2 av 2 med /raw kvar)
+  - index.html: dashboard.js?v=20 → v=21
+
   2026-12-01 (övervakningskontroll)
   - GIT-FYND: On branch master, up to date with origin/master – inget detached HEAD-problem.
     Git-läget korrekt utan fix.

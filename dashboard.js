@@ -30,40 +30,41 @@ function updateDateTime() {
     document.getElementById('week').textContent = `Vecka ${weekNumber}`;
 }
 
-// Hämta text via proxy – försöker allorigins /get → allorigins /raw → cors.eu.org → rss2json (som RSS XML)
-// OBS: allorigins.win ger HTTP 520 (nere nov 2026) – behålls ifall det återkommer.
-// OBS: cors.eu.org ger 429 från datacenter-IP:er (nere nov 2026) men kan fungera från privat IP
-//      i webbläsare – behålls som steg 3.
-// OBS: Sista utväg rss2json fungerar bara för RSS-flöden (ej iCal, JSON etc.).
+// Hämta text via proxy – försöker allorigins /raw → rss2json (som RSS XML) → cors.eu.org
+// OBS: allorigins.win ger timeout (nere dec 2026) – behålls med kort timeout ifall det återkommer.
+// OBS: cors.eu.org ger 429 från datacenter-IP:er (dec 2026) men kan fungera från privat IP i webbläsare.
+// OBS: rss2json fungerar bara för RSS-flöden (ej iCal, JSON etc.).
 async function fetchText(targetUrl) {
     const encoded = encodeURIComponent(targetUrl);
 
-    // 1. allorigins.win /get – returnerar JSON-wrapper {"contents":"...","status":{...}}
-    //    OBS: ger HTTP 520 (nere nov 2026) – behålls ifall det återkommer.
+    // 1. allorigins.win /raw – direktretur av innehållet
+    //    OBS: ger timeout (nere dec 2026) men behålls med kort timeout ifall det återkommer.
     try {
         const ac1 = new AbortController();
-        setTimeout(() => ac1.abort(), 5000);
-        const r = await fetch(`https://api.allorigins.win/get?url=${encoded}`, { signal: ac1.signal });
-        if (r.ok) {
-            const j = await r.json();
-            const t = j.contents;
-            if (t && t.trim().length > 50 && !t.includes('"error"')) return t;
-        }
-    } catch (_) {}
-
-    // 2. allorigins.win /raw – direktretur av innehållet
-    try {
-        const ac2 = new AbortController();
-        setTimeout(() => ac2.abort(), 5000);
-        const r = await fetch(`https://api.allorigins.win/raw?url=${encoded}`, { signal: ac2.signal });
+        setTimeout(() => ac1.abort(), 3000);
+        const r = await fetch(`https://api.allorigins.win/raw?url=${encoded}`, { signal: ac1.signal });
         if (r.ok) {
             const t = await r.text();
             if (t && t.trim().length > 50 && !t.includes('"error"')) return t;
         }
     } catch (_) {}
 
+    // 2. rss2json.com – returnerar JSON, rekonstruera minimal RSS XML
+    try {
+        const r2 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encoded}`);
+        if (r2.ok) {
+            const data = await r2.json();
+            if (data.status === 'ok' && data.items?.length) {
+                const xmlItems = data.items.map(it =>
+                    `<item><title><![CDATA[${it.title || ''}]]></title><link>${it.link || ''}</link><pubDate>${it.pubDate || ''}</pubDate></item>`
+                ).join('');
+                return `<?xml version="1.0"?><rss version="2.0"><channel>${xmlItems}</channel></rss>`;
+            }
+        }
+    } catch (_) {}
+
     // 3. cors.eu.org – returnerar innehållet direkt. 429 från datacenter-IP:er men kan
-    //    fungera från webbläsare på privat IP. Bekräftat 429 nov 2026 från sandbox.
+    //    fungera från webbläsare på privat IP. Bekräftat 429 dec 2026 från sandbox.
     try {
         const ac3 = new AbortController();
         setTimeout(() => ac3.abort(), 5000);
@@ -74,20 +75,12 @@ async function fetchText(targetUrl) {
         }
     } catch (_) {}
 
-    // 4. rss2json.com – returnerar JSON, rekonstruera minimal RSS XML
-    const r3 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encoded}`);
-    if (!r3.ok) throw new Error(`Alla proxyer misslyckades`);
-    const data = await r3.json();
-    if (data.status !== 'ok' || !data.items?.length) throw new Error('rss2json: inga items');
-    const xmlItems = data.items.map(it =>
-        `<item><title><![CDATA[${it.title || ''}]]></title><link>${it.link || ''}</link><pubDate>${it.pubDate || ''}</pubDate></item>`
-    ).join('');
-    return `<?xml version="1.0"?><rss version="2.0"><channel>${xmlItems}</channel></rss>`;
+    throw new Error('Alla proxyer misslyckades');
 }
 
 // Hämta iCal-innehåll via proxy. Separat från fetchText() eftersom rss2json
 // inte kan tolka iCal-format.
-// Kedja: cors.eu.org → allorigins /get → allorigins /raw
+// Kedja: cors.eu.org → allorigins /raw
 async function fetchICalText(targetUrl) {
     const encoded = encodeURIComponent(targetUrl);
 
@@ -102,23 +95,11 @@ async function fetchICalText(targetUrl) {
         }
     } catch (_) {}
 
-    // 2. allorigins.win /get – nere nov 2026 (HTTP 520) men behålls ifall det återkommer
+    // 2. allorigins.win /raw
     try {
         const ac2 = new AbortController();
         setTimeout(() => ac2.abort(), 5000);
-        const r = await fetch(`https://api.allorigins.win/get?url=${encoded}`, { signal: ac2.signal });
-        if (r.ok) {
-            const j = await r.json();
-            const t = j.contents;
-            if (t && t.includes('BEGIN:VCALENDAR')) return t;
-        }
-    } catch (_) {}
-
-    // 3. allorigins.win /raw
-    try {
-        const ac3 = new AbortController();
-        setTimeout(() => ac3.abort(), 5000);
-        const r = await fetch(`https://api.allorigins.win/raw?url=${encoded}`, { signal: ac3.signal });
+        const r = await fetch(`https://api.allorigins.win/raw?url=${encoded}`, { signal: ac2.signal });
         if (r.ok) {
             const t = await r.text();
             if (t && t.includes('BEGIN:VCALENDAR')) return t;
