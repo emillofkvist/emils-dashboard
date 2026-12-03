@@ -1,49 +1,37 @@
 {
-  "updated": "2026-12-02T15:37:27Z",
+  "updated": "2026-12-03T02:41:53Z",
   "events": [
     {
-      "summary": "Sanna tandläkaren 10:30",
-      "dtstart": "20261222T093000Z"
+      "summary": "KÄRL 1",
+      "dtstart": "20261204T060000Z"
     },
     {
       "summary": "Bonnie jullov",
       "dtstart": "20261223"
     },
     {
-      "summary": "Bonnie Luciatåg 16:45",
-      "dtstart": "20261214T070000Z"
-    },
-    {
-      "summary": "KÄRL 2",
-      "dtstart": "20261228T060000Z"
-    },
-    {
-      "summary": "Stella veterinären  07:40 (obs! Fastande 12 h innan) Awake djursjukhus Helsingborg)",
-      "dtstart": "20261203T064000Z"
-    },
-    {
-      "summary": "KÄRL 1",
-      "dtstart": "20261218T060000Z"
-    },
-    {
-      "summary": "Emil Lung- och allergimottagningen – Dr Mats Lagerstedt",
-      "dtstart": "20261203T130000Z"
-    },
-    {
-      "summary": "Koenigsegg julfest",
-      "dtstart": "20261212"
-    },
-    {
-      "summary": "Julbord och bowling med Koenigsegg",
-      "dtstart": "20261209T170000Z"
+      "summary": "Sanna ultraljud ben",
+      "dtstart": "20261211T070500Z"
     },
     {
       "summary": "Isabelle konfirmation Torsdagsträff – terminsslut med julmys",
       "dtstart": "20261210T153000Z"
     },
     {
-      "summary": "Sanna ultraljud ben",
-      "dtstart": "20261211T070500Z"
+      "summary": "Emil Lung- och allergimottagningen – Dr Mats Lagerstedt",
+      "dtstart": "20261203T130000Z"
+    },
+    {
+      "summary": "Sanna tandläkaren 10:30",
+      "dtstart": "20261222T093000Z"
+    },
+    {
+      "summary": "Stella veterinären  07:40 (obs! Fastande 12 h innan) Awake djursjukhus Helsingborg)",
+      "dtstart": "20261203T064000Z"
+    },
+    {
+      "summary": "KÄRL 2",
+      "dtstart": "20261228T060000Z"
     },
     {
       "summary": "Sanna doktorn (Magnus Sveinsson)",
@@ -51,7 +39,23 @@
     },
     {
       "summary": "KÄRL 1",
-      "dtstart": "20261204T060000Z"
+      "dtstart": "20261218T060000Z"
+    },
+    {
+      "summary": "Emil rockfrisyr",
+      "dtstart": "20261212T124500Z"
+    },
+    {
+      "summary": "Bonnie Luciatåg 16:45",
+      "dtstart": "20261214T070000Z"
+    },
+    {
+      "summary": "Julbord och bowling med Koenigsegg",
+      "dtstart": "20261209T170000Z"
+    },
+    {
+      "summary": "Koenigsegg julfest",
+      "dtstart": "20261212T170000Z"
     }
   ]
 }

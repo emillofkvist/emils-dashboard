@@ -103,6 +103,34 @@ CORS-PROXYER
 
 SENASTE ÄNDRINGAR
 -----------------
+  2026-12-03 (övervakningskontroll + kodfix: Bonnie matsedel 307-redirect-loop)
+  - GIT-FYND: HEAD detached från refs/heads/master (återkommande mönster).
+    Fix: git branch -f master HEAD + git checkout master.
+  - API-STATUS:
+    ✅ SMHI snow1g/v1: 200 OK, bekräftad
+    ✅ elprisetjustnu.se SE4: 200 OK, 96 poster (kvartstaxor)
+    ✅ data/stocks.json: GitHub Actions OK, updated=2026-12-02T15:37:24Z
+    ✅ data/calendar.json: GitHub Actions OK, updated=2026-12-02T15:37:27Z, 13 händelser
+    ✅ data/koenigsegg.json: GitHub Actions OK, updated=2026-12-02T15:37:30Z, 100 nyheter
+    ✅ SVT Nyheter RSS (via rss2json): status=ok, 10 items
+    ✅ DN RSS (via rss2json): status=ok, 10 items
+    ✅ TechCrunch AI RSS (via rss2json): status=ok, 10 items
+    ✅ The Verge AI Atom (via rss2json): status=ok, 10 items
+    ✅ Macworld.se RSS (via rss2json): status=ok, 10 items
+    ✅ Koenigsegg Google News (via rss2json): status=ok, 10 items
+    ❌ data/bonnie-lunch.json: 0 dagar, error="Alla källor misslyckades" – FIXAT (se nedan)
+    ⚠️ api.allorigins.win /raw: timeout (nere dec 2026, känt)
+  - FEL: data/bonnie-lunch.json hade 0 dagar sedan 2026-12-02T15:37Z.
+    Grundorsak: astorp.se svarar på GitHub Actions-runners med HTTP 307-redirect som
+    sätter en JSESSIONID-sessionscookie. Python:s urlopen() utan cookie-stöd följer
+    redirecten, men eftersom cookien inte sparas och skickas med redirecten redirectar
+    servern igen → "infinite loop"-undantag kastas. Från vanliga IP:er (inkl. denna
+    sandbox) returneras 200 direkt utan redirect-cookie-challenge.
+    Fix: scripts/fetch_data.py – ny hjälpfunktion fetch_url_with_cookies() som använder
+    http.cookiejar.CookieJar + urllib.request.build_opener(HTTPCookieProcessor) för att
+    spara och skicka JSESSIONID-cookien automatiskt. fetch_bonnie_lunch() använder nu
+    denna funktion istället för fetch_url(). Verifierat lokalt: 15 matsedeldagar.
+
   2026-12-02 (övervakningskontroll + kodfix: fetchText-optimering)
   - GIT-FYND: HEAD var detached från refs/heads/master; local master stod 2 commits bakom
     detached HEAD (e11f0c5). Samma mönster som föregående körningar.

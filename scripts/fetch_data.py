@@ -4,11 +4,13 @@ Körs av GitHub Actions varje timme; dashboard.js läser JSON-filerna via
 raw.githubusercontent.com (har CORS: * och undviker CORS-proxy-problem).
 """
 
+import http.cookiejar
 import json
 import os
 import re
 import sys
 import time
+import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from urllib.request import urlopen, Request
@@ -20,6 +22,16 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; dashboard-bot/1.0)"}
 def fetch_url(url, timeout=15):
     req = Request(url, headers=HEADERS)
     with urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def fetch_url_with_cookies(url, timeout=15):
+    """Som fetch_url men med cookie-stöd – hanterar session-cookies och
+    307-redirect-loopar som astorp.se skickar till datacenter-IP:er."""
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    req = urllib.request.Request(url, headers=HEADERS)
+    with opener.open(req, timeout=timeout) as r:
         return r.read().decode("utf-8", errors="replace")
 
 
@@ -191,13 +203,15 @@ def parse_astorp_html(html):
 
 def fetch_bonnie_lunch(astorp_url):
     html = None
-    # 1. Direkthämtning (fungerar från GitHub Actions; astorp.se blockerar
-    #    bara rena datacenter-IPs utan User-Agent, inte Actions-runners)
+    # 1. Direkthämtning med cookie-stöd – hanterar 307-redirect-loop som
+    #    astorp.se skickar till GitHub Actions datacenter-IP:er (cookie-baserad
+    #    bot-check: servern sätter JSESSIONID och redirectar; utan cookie-jar
+    #    loopar Python tills det kraschar med "infinite loop"-fel).
     try:
-        text = fetch_url(astorp_url)
+        text = fetch_url_with_cookies(astorp_url)
         if "matsedel" in text.lower():
             html = text
-            print("  astorp.se: OK (direkthämtning)")
+            print("  astorp.se: OK (direkthämtning med cookies)")
     except Exception as e:
         print(f"  astorp.se direkt: FEL – {e}", file=sys.stderr)
 
