@@ -1,37 +1,9 @@
 {
-  "updated": "2026-12-03T18:05:22Z",
+  "updated": "2026-12-04T09:37:30Z",
   "events": [
     {
-      "summary": "Bonnie Luciatåg 16:45",
-      "dtstart": "20261214T070000Z"
-    },
-    {
-      "summary": "Koenigsegg julfest",
-      "dtstart": "20261212T170000Z"
-    },
-    {
-      "summary": "Stella veterinären  07:40 (obs! Fastande 12 h innan) Awake djursjukhus Helsingborg)",
-      "dtstart": "20261203T064000Z"
-    },
-    {
-      "summary": "Sanna tandläkaren 10:30",
-      "dtstart": "20261222T093000Z"
-    },
-    {
-      "summary": "Bonnie jullov",
-      "dtstart": "20261223"
-    },
-    {
-      "summary": "Emil Lung- och allergimottagningen – Dr Mats Lagerstedt",
-      "dtstart": "20261203T130000Z"
-    },
-    {
-      "summary": "KÄRL 1",
-      "dtstart": "20261204T060000Z"
-    },
-    {
-      "summary": "Emil rockfrisyr",
-      "dtstart": "20261212T124500Z"
+      "summary": "Julbord och bowling med Koenigsegg",
+      "dtstart": "20261209T170000Z"
     },
     {
       "summary": "Sanna ultraljud ben",
@@ -46,16 +18,36 @@
       "dtstart": "20261228T060000Z"
     },
     {
-      "summary": "Sanna doktorn (Magnus Sveinsson)",
-      "dtstart": "20261228T080000Z"
+      "summary": "Koenigsegg julfest",
+      "dtstart": "20261212T170000Z"
+    },
+    {
+      "summary": "Bonnie jullov",
+      "dtstart": "20261223"
+    },
+    {
+      "summary": "KÄRL 1",
+      "dtstart": "20261204T060000Z"
+    },
+    {
+      "summary": "Emil rockfrisyr",
+      "dtstart": "20261212T124500Z"
+    },
+    {
+      "summary": "Bonnie Luciatåg 16:45",
+      "dtstart": "20261214T070000Z"
     },
     {
       "summary": "Isabelle konfirmation Torsdagsträff – terminsslut med julmys",
       "dtstart": "20261210T153000Z"
     },
     {
-      "summary": "Julbord och bowling med Koenigsegg",
-      "dtstart": "20261209T170000Z"
+      "summary": "Sanna tandläkaren 10:30",
+      "dtstart": "20261222T093000Z"
+    },
+    {
+      "summary": "Sanna doktorn (Magnus Sveinsson)",
+      "dtstart": "20261228T080000Z"
     }
   ]
 }
