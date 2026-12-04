@@ -103,6 +103,29 @@ CORS-PROXYER
 
 SENASTE ÄNDRINGAR
 -----------------
+  2026-12-04 (övervakningskontroll + kodfix: bonnie-lunch freshness-tröskel)
+  - API-STATUS:
+    ✅ SMHI snow1g/v1: 200 OK, bekräftad (4.6°C, symbol_code=7)
+    ✅ elprisetjustnu.se SE4: 200 OK, 96 poster (kvartstaxor)
+    ✅ data/stocks.json: GitHub Actions OK, updated=2026-12-03T18:05:20Z (8.5h gammal, inom 10h)
+    ✅ data/calendar.json: GitHub Actions OK, updated=2026-12-03T18:05:22Z, 14 händelser
+    ✅ data/koenigsegg.json: GitHub Actions OK, updated=2026-12-03T18:05:23Z, 73 nyheter
+    ✅ SVT Nyheter RSS (via rss2json): status=ok, 10 items
+    ✅ DN RSS (via rss2json): status=ok, 10 items
+    ✅ TechCrunch AI RSS (via rss2json): status=ok, 10 items
+    ✅ The Verge AI Atom (via rss2json): status=ok, 10 items
+    ✅ Macworld.se RSS (via rss2json): status=ok, 10 items
+    ✅ Koenigsegg Google News (via rss2json): status=ok, 10 items
+    ✅ data/bonnie-lunch.json: GitHub Actions OK, updated=2026-12-03T18:05:23Z, 15 dagar
+    ⚠️ api.allorigins.win /raw: HTTP 000 (timeout, nere dec 2026, känt)
+    ⚠️ cors.eu.org: HTTP 429 (nere/blockerad för datacenter-IP:er, känt)
+  - FEL: data/bonnie-lunch.json hade 15 dagar men ageMs=8.5h > tröskel 6h → cache räknades
+    som för gammal → föll tillbaka på trasiga CORS-proxies (allorigins.win timeout, cors.eu.org 429).
+    Grundorsak: GitHub Actions kör inte varje timme som konfigurerat (cron '10 * * * *')
+    utan ca 1-3 gånger/dygn pga GitHub:s throttling av schemalagda jobb i inaktiva repos.
+    Fix: dashboard.js – höjde freshness-tröskeln för bonnie-lunch.json från 6h till 24h.
+    Lunchmatsedeln ändras bara en gång/vecka, så dygngammal cache är fullt acceptabelt.
+
   2026-12-03 (övervakningskontroll + kodfix: Bonnie matsedel 307-redirect-loop)
   - GIT-FYND: HEAD detached från refs/heads/master (återkommande mönster).
     Fix: git branch -f master HEAD + git checkout master.

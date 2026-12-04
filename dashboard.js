@@ -836,7 +836,7 @@ async function fetchBonnieLunch() {
         if (r.ok) {
             const data = await r.json();
             const ageMs = Date.now() - new Date(data.updated).getTime();
-            if (data.days && data.days.length > 0 && ageMs < 6 * 3600 * 1000) {
+            if (data.days && data.days.length > 0 && ageMs < 24 * 3600 * 1000) {
                 // Konvertera ISO-datumsträngar till Date-objekt
                 days = data.days.map(d => ({ date: new Date(d.date), meals: d.meals }));
             }
