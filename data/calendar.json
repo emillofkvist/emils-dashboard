@@ -1,37 +1,53 @@
 {
-  "updated": "2026-12-05T01:45:26Z",
+  "updated": "2026-12-05T10:36:57Z",
   "events": [
     {
-      "summary": "Julbord och bowling med Koenigsegg",
-      "dtstart": "20261209T170000Z"
-    },
-    {
-      "summary": "Sanna doktorn (Magnus Sveinsson)",
-      "dtstart": "20261228T080000Z"
+      "summary": "KÄRL 2",
+      "dtstart": "20261228T060000Z"
     },
     {
       "summary": "Bonnie jullov",
       "dtstart": "20261223"
     },
     {
-      "summary": "Bonnie Luciatåg 16:45",
-      "dtstart": "20261214T070000Z"
-    },
-    {
-      "summary": "Sanna ultraljud ben",
-      "dtstart": "20261211T070500Z"
+      "summary": "Emil Allergimottagningen – uppstart björktablett",
+      "dtstart": "20261214T093000Z"
     },
     {
       "summary": "KÄRL 1",
       "dtstart": "20261218T060000Z"
     },
     {
-      "summary": "Emil Allergimottagningen – uppstart björktablett",
-      "dtstart": "20261214T093000Z"
+      "summary": "Sanna doktorn (Magnus Sveinsson)",
+      "dtstart": "20261228T080000Z"
+    },
+    {
+      "summary": "Bonnie ingen idrott (jultemadag)",
+      "dtstart": "20261209T063000"
+    },
+    {
+      "summary": "Sanna tandläkaren 10:30",
+      "dtstart": "20261222T093000Z"
     },
     {
       "summary": "Koenigsegg julfest",
       "dtstart": "20261212T170000Z"
+    },
+    {
+      "summary": "Sanna ultraljud ben",
+      "dtstart": "20261211T070500Z"
+    },
+    {
+      "summary": "Bonnie Luciatåg 16:45",
+      "dtstart": "20261214T154500Z"
+    },
+    {
+      "summary": "Bonnie jultemadag – får klä ut sig (pyssel & bak)",
+      "dtstart": "20261209"
+    },
+    {
+      "summary": "Julbord och bowling med Koenigsegg",
+      "dtstart": "20261209T170000Z"
     },
     {
       "summary": "Emil rockfrisyr",
@@ -40,14 +56,6 @@
     {
       "summary": "Isabelle konfirmation Torsdagsträff – terminsslut med julmys",
       "dtstart": "20261210T153000Z"
-    },
-    {
-      "summary": "Sanna tandläkaren 10:30",
-      "dtstart": "20261222T093000Z"
-    },
-    {
-      "summary": "KÄRL 2",
-      "dtstart": "20261228T060000Z"
     }
   ]
 }
