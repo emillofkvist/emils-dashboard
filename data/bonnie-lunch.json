@@ -1,108 +1,95 @@
 {
-  "updated": "2026-12-07T01:51:18Z",
+  "updated": "2026-12-07T11:26:50Z",
   "days": [
     {
-      "date": "2026-11-16",
+      "date": "2026-12-07",
       "meals": [
-        "Hamburgare med bröd och stekt potatis samt tillbehör",
-        "Veg: Vegburgare med bröd och stekt potatis samt tillbehör"
+        "Pyttipanna med rhode island",
+        "Veg: Vegpytt med rhode island"
       ]
     },
     {
-      "date": "2026-11-17",
+      "date": "2026-12-08",
       "meals": [
-        "Blomkålssoppa med hembakt bröd samt frukt och pålägg",
-        "Veg: Blomkålssoppa med hembakt bröd samt frukt och pålägg"
+        "Stekt panerad fisk med remouladsås samt kokt potatis",
+        "Veg: Vegbiff med remouladsås samt kokt potatis"
       ]
     },
     {
-      "date": "2026-11-18",
+      "date": "2026-12-09",
       "meals": [
-        "Hemmapanerad fisk med kall örtsås samt kokt potatis",
-        "Veg: Vegetarisk biff med kall örtsås samt kokt potatis"
+        "Tomatsoppa med makaroner samt med hembakt bröd och pålägg",
+        "Veg: Tomatsoppa med makaroner samt med hembakt bröd och pålägg"
       ]
     },
     {
-      "date": "2026-11-19",
+      "date": "2026-12-10",
       "meals": [
-        "Stekt kyckling med currysås samt ris",
-        "Veg: Stekt qournfilé med currysås samt ris"
+        "Stekt kycklingfile med gräddsås, kokt potatis, brysselkål, rödkål och géle",
+        "Veg: Vegetarisk schnitzel med gräddsås, kokt potatis, brysselkål, rödkål och géle"
       ]
     },
     {
-      "date": "2026-11-20",
+      "date": "2026-12-11",
       "meals": [
-        "Ost- och skinksås med pasta",
-        "Veg: Ost- och qournsås med pasta"
+        "Kebab i bröd samt couscous och vitlökssås",
+        "Veg: Vegetarisk kebab i bröd samt couscous och vitlökssås"
       ]
     },
     {
-      "date": "2026-11-23",
-      "meals": [
-        "Korv Strognoff med kokt ris",
-        "Veg: Qournstroganoff med kokt ris"
-      ]
-    },
-    {
-      "date": "2026-11-24",
-      "meals": [
-        "SKOLFRI DAG"
-      ]
-    },
-    {
-      "date": "2026-11-25",
-      "meals": [
-        "Asiatisk kycklingsoppa med hembakt bröd samt frukt",
-        "Veg: Vegetarisk asiatisk soppa med quorn samt hembakt bröd och frukt"
-      ]
-    },
-    {
-      "date": "2026-11-26",
+      "date": "2026-12-14",
       "meals": [
         "Stekt falukorv med stuvade makaroner",
         "Veg: Stekt vegkorv med stuvade makaroner"
       ]
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-12-15",
       "meals": [
-        "Potatisbullar med hönskött",
-        "Veg: Potatisbullar med stekt qournfilébitar"
+        "Fiskgratäng med kokt potatis",
+        "Veg: Qourngratäng med kokt potati"
       ]
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-12-16",
       "meals": [
-        "Köttbullar med kokt potatis samt brunsås",
-        "Veg: Vegbollar med kokt potatis samt brunsås"
+        "Cowboysoppa med hembakt bröd samt gräddfil",
+        "Veg: Vegetarisk cowboysoppa med hembakt bröd samt gräddfil"
       ]
     },
     {
-      "date": "2026-12-01",
+      "date": "2026-12-17",
       "meals": [
-        "Hyllinge skolas risotto med vitlökssås",
-        "Veg: Vegetarisk risotto med vitlökssås"
+        "Kycklinggryta med soltorkade tomater samt kokt ris",
+        "Veg: Vegetarisk gryta med soltorkade tomater samt kokt ris"
       ]
     },
     {
-      "date": "2026-12-02",
+      "date": "2026-12-18",
       "meals": [
-        "Panerad fisk med potatismos samt kall citronsås",
-        "Veg: Vegbiff med potatismos samt kall citronsås"
+        "Hyllinge skolas julbord",
+        "Veg: Vegetariskt julbord"
       ]
     },
     {
-      "date": "2026-12-03",
+      "date": "2026-12-21",
       "meals": [
-        "Cowboysoppa med hembakt bröd",
-        "Veg: Vegetarisk cowboysoppa med hembakt bröd"
+        "Pannbiff med stekt lök, potatis samt brunsås",
+        "Veg: Vegbollar med stekt lök, potatis samt brunsås"
       ]
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-22",
       "meals": [
-        "Spagetti och köttfärssås med tzatziki samt riven ost",
-        "Veg: Vegfärssås med tzatziki samt riven ost"
+        "Köttbullar och makaroner",
+        "Veg: Vegetariska köttbullar med makaroner"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "meals": [
+        "GOD JUL",
+        "Veg: GOD JUL"
       ]
     }
   ]
