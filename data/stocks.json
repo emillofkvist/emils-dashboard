@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-08T01:53:28Z",
+  "updated": "2026-12-08T13:07:34Z",
   "stocks": [
     {
       "symbol": "^OMX",
       "name": "OMXS30",
-      "current": 3359.21,
-      "previous": 3359.21,
-      "change": 0.0
+      "current": 3368.13,
+      "previous": 3357.02,
+      "change": 0.33
     },
     {
       "symbol": "^GSPC",
