@@ -103,6 +103,27 @@ CORS-PROXYER
 
 SENASTE ÄNDRINGAR
 -----------------
+  2026-12-09 (övervakningskontroll)
+  - GIT-STATUS: OK – master på HEAD, up to date med origin/master. Inget detached HEAD-problem idag.
+  - API-STATUS:
+    ✅ SMHI snow1g/v1: 200 OK, air_temperature=-1.3°C, wind_speed=1.4, symbol_code=4
+    ✅ elprisetjustnu.se SE4: 200 OK, 96 poster (kvartstaxor), SEK_per_kWh=1.63692
+    ✅ data/stocks.json: GitHub Actions OK, updated=2026-12-09T00:03Z, 4 aktier
+       (OMXS30 0.0%, S&P 500 +0.48%, NASDAQ +0.84%, Dow Jones +0.63%)
+    ✅ data/calendar.json: GitHub Actions OK, updated=2026-12-09T00:03Z, 18 händelser
+    ✅ data/bonnie-lunch.json: GitHub Actions OK, updated=2026-12-09T00:03Z, 13 dagar
+    ✅ data/koenigsegg.json: GitHub Actions OK, updated=2026-12-09T00:03Z, 100 nyheter
+    ✅ SVT Nyheter RSS (via rss2json): status=ok, 10 items
+    ✅ DN RSS (via rss2json): status=ok, 10 items
+    ✅ TechCrunch AI RSS (via rss2json): status=ok, 10 items
+    ✅ The Verge AI Atom (via rss2json): status=ok, 10 items
+    ✅ Macworld.se RSS (via rss2json): status=ok, 10 items
+    ⚠️ api.allorigins.win /raw: HTTP 000 (timeout, nere dec 2026, känt)
+    ⚠️ cors.eu.org: HTTP 429 (nere/blockerad för datacenter-IP:er, känt)
+  - Trend: Oförändrad. GitHub Actions körde kl 00:03 UTC – alla 4 datafiler färska (<3h).
+    rss2json håller alla nyhetskällor vid liv. Inga nya fel.
+  - Inga kodändringar nödvändiga.
+
   2026-12-08 (övervakningskontroll)
   - GIT-FYND: HEAD detached från refs/heads/master; local master stod 2 commits bakom
     detached HEAD (fb1430f). Samma återkommande mönster som alla tidigare körningar.
