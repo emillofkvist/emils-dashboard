@@ -1,33 +1,33 @@
 {
-  "updated": "2026-12-10T01:30:00Z",
+  "updated": "2026-12-10T16:47:06Z",
   "stocks": [
     {
       "symbol": "^OMX",
       "name": "OMXS30",
-      "current": 3353.16,
-      "previous": 3353.16,
-      "change": 0.0
+      "current": 3316.4,
+      "previous": 3362.29,
+      "change": -1.36
     },
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
-      "current": 7258.07,
-      "previous": 7257.08,
-      "change": 0.01
+      "current": 7110.67,
+      "previous": 7258.07,
+      "change": -2.03
     },
     {
       "symbol": "^IXIC",
       "name": "NASDAQ",
-      "current": 24063.38,
-      "previous": 24026.11,
-      "change": 0.16
+      "current": 23597.39,
+      "previous": 24063.38,
+      "change": -1.94
     },
     {
       "symbol": "^DJI",
       "name": "Dow Jones",
-      "current": 50735.17,
-      "previous": 50738.8,
-      "change": -0.01
+      "current": 49533.59,
+      "previous": 50735.17,
+      "change": -2.37
     }
   ]
 }
