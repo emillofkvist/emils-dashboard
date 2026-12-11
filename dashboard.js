@@ -31,8 +31,7 @@ function updateDateTime() {
 }
 
 // Hämta text via proxy – försöker allorigins /raw → rss2json (som RSS XML) → cors.eu.org
-// OBS: allorigins.win ger timeout (nere dec 2026) – behålls med kort timeout ifall det återkommer.
-// OBS: cors.eu.org ger 429 från datacenter-IP:er (dec 2026) men kan fungera från privat IP i webbläsare.
+// OBS: cors.eu.org ger 429 från datacenter-IP:er men kan fungera från privat IP i webbläsare.
 // OBS: rss2json fungerar bara för RSS-flöden (ej iCal, JSON etc.).
 async function fetchText(targetUrl) {
     const encoded = encodeURIComponent(targetUrl);
@@ -81,6 +80,8 @@ async function fetchText(targetUrl) {
 // Hämta iCal-innehåll via proxy. Separat från fetchText() eftersom rss2json
 // inte kan tolka iCal-format.
 // Kedja: cors.eu.org → allorigins /raw
+// OBS: Google Calendar iCal-URL:er blockeras/timeout:ar av allorigins och cors.eu.org ger 429
+// från datacenter-IP:er – i praktiken fungerar bara data/calendar.json (GitHub Actions).
 async function fetchICalText(targetUrl) {
     const encoded = encodeURIComponent(targetUrl);
 
@@ -245,7 +246,7 @@ function renderStockItem(id, name, change) {
 // Primär källa: data/stocks.json (GitHub Actions uppdaterar varje timme via
 // scripts/fetch_data.py – ingen CORS-proxy behövs, raw.githubusercontent.com
 // har Access-Control-Allow-Origin: *).
-// Fallback: Yahoo Finance direkt via allorigins (ger HTTP 520 nov 2026).
+// Fallback: Yahoo Finance via allorigins /get (bekräftat fungerande dec 2026).
 async function fetchStocks() {
     const NAMES = ['OMXS30', 'S&P 500', 'NASDAQ', 'Dow Jones'];
     const SYMS  = ['^OMX', '^GSPC', '^IXIC', '^DJI'];
@@ -273,7 +274,7 @@ async function fetchStocks() {
         }
     } catch (_) {}
 
-    // 2. Fallback: Yahoo Finance via allorigins (ger HTTP 520 nov 2026 – behålls ifall det återkommer)
+    // 2. Fallback: Yahoo Finance via allorigins /get (bekräftat fungerande dec 2026)
     for (let i = 0; i < SYMS.length; i++) {
         try {
             const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${SYMS[i]}?interval=1d&range=2d`;
@@ -340,6 +341,8 @@ function calendarEventsFromJson(jsonEvents) {
 // Hämta kalender via iCal
 // Primär källa: data/calendar.json (GitHub Actions uppdaterar varje timme).
 // Fallback: fetchICalText() med cors.eu.org / allorigins.
+// OBS: Fallbacken fungerar inte i praktiken (allorigins timeout, cors.eu.org 429 från server) –
+// därför är tröskeln 24h (istället för 10h) så kalenderdata räcker tills Actions kör igen.
 async function fetchCalendar() {
     if (!CONFIG.calendar.enabled || !CONFIG.calendar.icalUrl) {
         return;
@@ -353,7 +356,7 @@ async function fetchCalendar() {
         if (r.ok) {
             const data = await r.json();
             const ageMs = Date.now() - new Date(data.updated).getTime();
-            if (data.events && ageMs < 10 * 3600 * 1000) {
+            if (data.events && ageMs < 24 * 3600 * 1000) {
                 renderCalendarEvents(calendarEventsFromJson(data.events));
                 return;
             }

@@ -103,6 +103,32 @@ CORS-PROXYER
 
 SENASTE ÄNDRINGAR
 -----------------
+  2026-12-11 (övervakningskontroll)
+  - GIT-STATUS: OK – main/master på HEAD.
+  - API-STATUS:
+    ✅ SMHI snow1g/v1: OK, air_temperature=-2.8°C, symbol_code=1 (klart)
+    ✅ elprisetjustnu.se SE4: OK, 96 poster, SEK_per_kWh=1.76535
+    ✅ data/stocks.json: GitHub Actions OK, updated=2026-12-10T16:47Z (9.9h gammal)
+    ✅ data/calendar.json: GitHub Actions OK, updated=2026-12-10T16:47Z (9.9h, inom ny 24h-gräns)
+    ✅ data/bonnie-lunch.json: GitHub Actions OK, updated=2026-12-10T16:47Z (9.9h), 13 dagar
+    ✅ data/koenigsegg.json: GitHub Actions OK, updated=2026-12-10T16:47Z (9.9h), 100 nyheter
+    ✅ SVT Nyheter RSS (via rss2json): status=ok, 10 items
+    ✅ DN RSS (via rss2json): status=ok, 10 items
+    ✅ TechCrunch AI RSS (via rss2json): status=ok, 10 items
+    ✅ The Verge AI Atom (via rss2json): status=ok, 10 items
+    ✅ Macworld.se RSS (via rss2json): status=ok, 10 items
+    ✅ api.allorigins.win /raw: Åter fungerande dec 2026 (200 OK, SVT RSS returneras korrekt)
+    ✅ Yahoo Finance fallback via allorigins/get: Bekräftat fungerande (200 OK, kursdata OK)
+    ⚠️ cors.eu.org: HTTP 429 (blockerad för datacenter-IP:er, känt)
+    ⚠️ Google Calendar iCal via allorigins: Timeout (Google blockerar proxy-fetchar av iCal-URL:er)
+  - FYND: GitHub Actions kör ej varje timme som konfigurerat – observerade glapp upp till 15h.
+    Data/calendar.json-tröskeln var 10h men kalender-fallbacken (iCal via proxy) fungerar ej
+    från server. Konsekvens: kalenderwidget kan bli tom om GitHub Actions dröjer >10h.
+  - KODÄNDRING: calendar-tröskeln höjd från 10h till 24h i fetchCalendar() (dashboard.js).
+    Kalenderdata max 24h gammal är alltid bättre än tom widget. Stämmer med bonnie-lunch (24h).
+    Uppdaterade föråldrade kommentarer: allorigins/raw fungerar igen; Yahoo Finance-fallback OK.
+  - dashboard.js v=23 (index.html uppdaterad)
+
   2026-12-09 (övervakningskontroll)
   - GIT-STATUS: OK – master på HEAD, up to date med origin/master. Inget detached HEAD-problem idag.
   - API-STATUS:
