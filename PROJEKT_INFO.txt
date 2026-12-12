@@ -103,6 +103,31 @@ CORS-PROXYER
 
 SENASTE ÄNDRINGAR
 -----------------
+  2026-12-12 (övervakningskontroll)
+  - GIT-STATUS: OK – master på HEAD, up to date med origin/master. Inga detached HEAD-problem.
+  - API-STATUS:
+    ✅ SMHI snow1g/v1: OK, 91 timeSeries, air_temperature=-2.1°C
+    ✅ elprisetjustnu.se SE4: OK, 96 poster, SEK_per_kWh=1.43226
+    ✅ data/stocks.json: GitHub Actions OK, updated=2026-12-12T02:24:39Z (8.3 min gammal)
+    ✅ data/calendar.json: GitHub Actions OK, updated=2026-12-12T02:24:41Z (8.3 min), 13 händelser
+    ✅ data/bonnie-lunch.json: GitHub Actions OK, updated=2026-12-12T02:24:43Z (8.3 min), 13 dagar
+    ✅ data/koenigsegg.json: GitHub Actions OK, updated=2026-12-12T02:24:43Z (8.3 min), 100 nyheter
+    ✅ SVT Nyheter RSS (via rss2json): status=ok, 10 items
+    ✅ DN RSS (via rss2json): status=ok, 10 items
+    ✅ TechCrunch AI RSS (via rss2json): status=ok, 10 items
+    ✅ The Verge AI Atom (via rss2json): status=ok, 10 items
+    ✅ Macworld.se RSS (via rss2json): status=ok, 10 items
+    ⚠️ api.allorigins.win /raw: timeout (nere igen – intermittent dec 2026)
+    ⚠️ api.allorigins.win /get: timeout (nere igen – igår fungerande, idag nere igen)
+    ⚠️ cors.eu.org: bedömd 429 (känt nere för datacenter-IP:er)
+  - TREND: Allorigins.win är intermittent – fungerande 2026-12-11, nere 2026-12-12 (samma mönster
+    som historiken visar). Påverkar INTE dashboarden i praktiken: GitHub Actions-datafiler (stocks,
+    kalender, koenigsegg, bonnie-lunch) är färska (8 min gamla), RSS-nyheter fungerar via rss2json.
+    Enda konsekvensen är ~3s fördröjning för nyhetsflöden (allorigins-timeout innan rss2json-fallback).
+  - KODÄNDRING: Uppdaterade kommentar i fetchStocks() – allorigins/get beskrivs nu som
+    "intermittent dec 2026" istället för "bekräftat fungerande" (som noterades 2026-12-11).
+    Ingen version-bump (bara kommentarändring).
+
   2026-12-11 (övervakningskontroll)
   - GIT-STATUS: OK – main/master på HEAD.
   - API-STATUS:

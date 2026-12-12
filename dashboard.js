@@ -274,7 +274,7 @@ async function fetchStocks() {
         }
     } catch (_) {}
 
-    // 2. Fallback: Yahoo Finance via allorigins /get (bekräftat fungerande dec 2026)
+    // 2. Fallback: Yahoo Finance via allorigins /get (intermittent dec 2026 – nere 2026-12-12)
     for (let i = 0; i < SYMS.length; i++) {
         try {
             const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${SYMS[i]}?interval=1d&range=2d`;
