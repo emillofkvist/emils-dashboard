@@ -1,45 +1,29 @@
 {
-  "updated": "2026-12-11T08:31:38Z",
+  "updated": "2026-12-12T02:24:41Z",
   "events": [
     {
-      "summary": "KÄRL 2",
-      "dtstart": "20261228T060000Z"
-    },
-    {
-      "summary": "Bonnie skola stängd",
-      "dtstart": "20270107"
-    },
-    {
-      "summary": "Sanna ultraljud ben",
-      "dtstart": "20261211T070500Z"
+      "summary": "Sanna tandläkaren 10:30",
+      "dtstart": "20261222T093000Z"
     },
     {
       "summary": "Adventsfika fritids för föräldrar",
       "dtstart": "20261217T133000Z"
     },
     {
-      "summary": "Emil klipp",
-      "dtstart": "20270107T160000Z"
-    },
-    {
       "summary": "Sanna doktorn (Magnus Sveinsson)",
       "dtstart": "20261228T080000Z"
     },
     {
-      "summary": "Emil förfest hos André (Legends)",
-      "dtstart": "20261212T140000Z"
-    },
-    {
-      "summary": "Emil Ugly Christmas Sweater Day på jobbet",
-      "dtstart": "20261211"
+      "summary": "Bonnie skola stängd",
+      "dtstart": "20270107"
     },
     {
       "summary": "Bjuv postkodmiljonären",
       "dtstart": "20261216"
     },
     {
-      "summary": "Sanna tandläkaren 10:30",
-      "dtstart": "20261222T093000Z"
+      "summary": "Bonnie Luciatåg 16:45",
+      "dtstart": "20261214T154500Z"
     },
     {
       "summary": "Emil Lung- och allergimottagningen – uppstart björkbehandling",
@@ -50,16 +34,24 @@
       "dtstart": "20261212T170000Z"
     },
     {
+      "summary": "KÄRL 1",
+      "dtstart": "20261218T060000Z"
+    },
+    {
       "summary": "Bonnie jullov",
       "dtstart": "20261223"
     },
     {
-      "summary": "Bonnie Luciatåg 16:45",
-      "dtstart": "20261214T154500Z"
+      "summary": "KÄRL 2",
+      "dtstart": "20261228T060000Z"
     },
     {
-      "summary": "KÄRL 1",
-      "dtstart": "20261218T060000Z"
+      "summary": "Emil förfest hos André (Legends)",
+      "dtstart": "20261212T140000Z"
+    },
+    {
+      "summary": "Emil klipp",
+      "dtstart": "20270107T160000Z"
     }
   ]
 }
