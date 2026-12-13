@@ -103,6 +103,39 @@ CORS-PROXYER
 
 SENASTE ÄNDRINGAR
 -----------------
+  2026-12-13 (övervakningskontroll + kodfix: freshness-tröskel höjd för stocks/koenigsegg)
+  - GIT-FYND: HEAD detached från refs/heads/master; local master stod 2 commits bakom
+    detached HEAD (868b333). Samma återkommande mönster. Fix: git branch -f master HEAD +
+    git checkout master. master nu på 868b333, 2 commits pushade till origin.
+  - API-STATUS:
+    ✅ SMHI snow1g/v1: OK, air_temperature=-8.7°C, wind_speed=1.1
+    ✅ elprisetjustnu.se SE4: OK, 96 poster (kvartstaxor), SEK_per_kWh=2.12442
+    ✅ data/stocks.json: GitHub Actions OK, updated=2026-12-12T17:59:39Z (8.5h gammal, inom ny 24h-gräns)
+       (OMXS30 -0.86%, S&P 500 +0.28%, NASDAQ +1.09%, Dow Jones -0.31%)
+    ✅ data/calendar.json: GitHub Actions OK, updated=2026-12-12T17:59:41Z (8.5h, inom 24h-gräns)
+    ✅ data/bonnie-lunch.json: GitHub Actions OK, updated=2026-12-12T17:59:42Z (8.5h, inom 24h-gräns)
+       Matsedel t.o.m. 2026-12-23 (julbord). Ingen data för söndag 2026-12-13 (korrekt – ingen skola).
+    ✅ data/koenigsegg.json: GitHub Actions OK, updated=2026-12-12T17:59:42Z (8.5h gammal, inom ny 24h-gräns)
+    ✅ SVT Nyheter RSS (via rss2json): status=ok, 10 items
+    ✅ DN RSS (via rss2json): status=ok, 10 items
+    ✅ TechCrunch AI RSS (via rss2json): status=ok, 10 items
+    ✅ The Verge AI Atom (via rss2json): status=ok, 10 items
+    ✅ Macworld.se RSS (via rss2json): status=ok, 10 items
+    ⚠️ api.allorigins.win /raw: timeout/tomt svar (nere dec 2026, känt)
+    ⚠️ api.allorigins.win /get: HTTP 403 (nere dec 2026, känt)
+    ⚠️ cors.eu.org: HTTP 429 (nere för datacenter-IP:er, känt)
+  - FEL: data/stocks.json och data/koenigsegg.json hade 10h-trösklar. GitHub Actions kör
+    nu ~2 gånger/dygn (observerat gap: 15.6h mellan senaste två körningarna). Data var 8.5h
+    gammal med 10h-tröskel → expire om 1.5h → fallback till Yahoo Finance via allorigins /get
+    som returnerar 403. Konsekvens: börswidget och Koenigsegg-nyheter skulle visa "Ej tillgänglig"
+    under flera timmar (04:00–10:00 UTC uppskattningsvis).
+    Samma problem löstes för kalender 2026-12-11 (tröskel 10h→24h).
+  - KODÄNDRING: dashboard.js v23→v24 – höjde freshness-trösklarna:
+    + fetchStocks(): data/stocks.json – 10h → 24h
+    + fetchKoenigsegg(): data/koenigsegg.json – 10h → 24h
+    Börskursdata 24h gammal är acceptabelt (visar procentförändring för senaste handelsdagen).
+    Koenigsegg-nyheter 24h gamla är acceptabelt. Stämmer med calendar/bonnie-lunch (24h).
+
   2026-12-12 (övervakningskontroll)
   - GIT-STATUS: OK – master på HEAD, up to date med origin/master. Inga detached HEAD-problem.
   - API-STATUS:
