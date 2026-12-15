@@ -1,49 +1,41 @@
 {
-  "updated": "2026-12-14T13:56:10Z",
+  "updated": "2026-12-15T11:23:18Z",
   "events": [
     {
-      "summary": "Bonnie Taekwondo terminsavslutning",
-      "dtstart": "20261219T133000Z"
-    },
-    {
-      "summary": "Bonnie Luciatåg 16:45",
-      "dtstart": "20261214T154500Z"
+      "summary": "Smakbox 9-18",
+      "dtstart": "20261219T070000Z"
     },
     {
       "summary": "Bonnie skola 08:30-10:00",
       "dtstart": "20261222T073000Z"
     },
     {
-      "summary": "Bjuv postkodmiljonären",
-      "dtstart": "20261216"
+      "summary": "Bonnie Taekwondo terminsavslutning",
+      "dtstart": "20261219T133000Z"
     },
     {
-      "summary": "Bonnie jullov",
-      "dtstart": "20261223"
-    },
-    {
-      "summary": "KÄRL 2",
-      "dtstart": "20261228T060000Z"
-    },
-    {
-      "summary": "Emil klipp",
-      "dtstart": "20270107T160000Z"
-    },
-    {
-      "summary": "Emil Lung- och allergimottagningen – uppstart björkbehandling",
-      "dtstart": "20261214T093000Z"
-    },
-    {
-      "summary": "Sanna doktorn (Magnus Sveinsson)",
-      "dtstart": "20261228T080000Z"
+      "summary": "KÄRL 1",
+      "dtstart": "20261218T060000Z"
     },
     {
       "summary": "Bonnie skola stängd",
       "dtstart": "20270107"
     },
     {
-      "summary": "KÄRL 1",
-      "dtstart": "20261218T060000Z"
+      "summary": "Sanna doktorn (Magnus Sveinsson)",
+      "dtstart": "20261228T080000Z"
+    },
+    {
+      "summary": "Bonnie jullov",
+      "dtstart": "20261223"
+    },
+    {
+      "summary": "Emil klipp",
+      "dtstart": "20270107T160000Z"
+    },
+    {
+      "summary": "Bjuv postkodmiljonären",
+      "dtstart": "20261216"
     },
     {
       "summary": "Sanna tandläkaren 10:30",
@@ -54,8 +46,8 @@
       "dtstart": "20261217T133000Z"
     },
     {
-      "summary": "Smakbox 9-18",
-      "dtstart": "20261219T070000Z"
+      "summary": "KÄRL 2",
+      "dtstart": "20261228T060000Z"
     }
   ]
 }
