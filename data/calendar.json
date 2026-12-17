@@ -1,49 +1,49 @@
 {
-  "updated": "2026-12-17T18:22:20Z",
+  "updated": "2026-12-17T22:46:17Z",
   "events": [
-    {
-      "summary": "KÄRL 1",
-      "dtstart": "20261218T060000Z"
-    },
-    {
-      "summary": "Bonnie Taekwondo terminsavslutning",
-      "dtstart": "20261219T133000Z"
-    },
-    {
-      "summary": "Bonnie jullov",
-      "dtstart": "20261223"
-    },
-    {
-      "summary": "Sanna doktorn (Magnus Sveinsson)",
-      "dtstart": "20261228T080000Z"
-    },
     {
       "summary": "Bonnie skola 08:30-10:00",
       "dtstart": "20261222T073000Z"
-    },
-    {
-      "summary": "Smakbox 9-18",
-      "dtstart": "20261219T070000Z"
     },
     {
       "summary": "Sanna tandläkaren 10:30",
       "dtstart": "20261222T093000Z"
     },
     {
+      "summary": "Smakbox 9-18",
+      "dtstart": "20261219T070000Z"
+    },
+    {
       "summary": "Bonnie skola stängd",
       "dtstart": "20270107"
+    },
+    {
+      "summary": "Sanna doktorn (Magnus Sveinsson)",
+      "dtstart": "20261228T080000Z"
     },
     {
       "summary": "KÄRL 2",
       "dtstart": "20261228T060000Z"
     },
     {
-      "summary": "Emil klipp",
-      "dtstart": "20270107T160000Z"
+      "summary": "KÄRL 1",
+      "dtstart": "20261218T060000Z"
+    },
+    {
+      "summary": "Bonnie jullov",
+      "dtstart": "20261223"
     },
     {
       "summary": "Adventsfika fritids för föräldrar",
       "dtstart": "20261217T133000Z"
+    },
+    {
+      "summary": "Bonnie Taekwondo terminsavslutning",
+      "dtstart": "20261219T133000Z"
+    },
+    {
+      "summary": "Emil klipp",
+      "dtstart": "20270107T160000Z"
     }
   ]
 }
