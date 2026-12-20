@@ -1,13 +1,17 @@
 {
-  "updated": "2026-12-20T04:50:42Z",
+  "updated": "2026-12-20T10:45:42Z",
   "events": [
     {
-      "summary": "Bonnie skola stängd",
-      "dtstart": "20270107"
+      "summary": "Sanna tandläkaren 10:30",
+      "dtstart": "20261222T093000Z"
     },
     {
       "summary": "Bonnie jullov",
       "dtstart": "20261223"
+    },
+    {
+      "summary": "Bonnie skola 08:30-10:00",
+      "dtstart": "20261222T073000Z"
     },
     {
       "summary": "Emil klipp",
@@ -18,16 +22,12 @@
       "dtstart": "20261228T080000Z"
     },
     {
-      "summary": "Bonnie skola 08:30-10:00",
-      "dtstart": "20261222T073000Z"
+      "summary": "Bonnie skola stängd",
+      "dtstart": "20270107"
     },
     {
       "summary": "KÄRL 2",
       "dtstart": "20261228T060000Z"
-    },
-    {
-      "summary": "Sanna tandläkaren 10:30",
-      "dtstart": "20261222T093000Z"
     }
   ]
 }
