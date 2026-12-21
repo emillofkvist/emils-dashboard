@@ -1,33 +1,37 @@
 {
-  "updated": "2026-12-21T14:58:59Z",
+  "updated": "2026-12-21T22:34:01Z",
   "events": [
-    {
-      "summary": "Sanna doktorn (Magnus Sveinsson)",
-      "dtstart": "20261228T080000Z"
-    },
-    {
-      "summary": "Sanna tandläkaren 10:30",
-      "dtstart": "20261222T093000Z"
-    },
-    {
-      "summary": "KÄRL 2",
-      "dtstart": "20261228T060000Z"
-    },
     {
       "summary": "Emil klipp",
       "dtstart": "20270107T160000Z"
-    },
-    {
-      "summary": "Bonnie skola stängd",
-      "dtstart": "20270107"
     },
     {
       "summary": "Bonnie skola 08:30-10:00",
       "dtstart": "20261222T073000Z"
     },
     {
+      "summary": "Fyrverkerishow i Hyllinge",
+      "dtstart": "20261227T164500Z"
+    },
+    {
+      "summary": "Bonnie skola stängd",
+      "dtstart": "20270107"
+    },
+    {
+      "summary": "KÄRL 2",
+      "dtstart": "20261228T060000Z"
+    },
+    {
+      "summary": "Sanna tandläkaren 10:30",
+      "dtstart": "20261222T093000Z"
+    },
+    {
       "summary": "Bonnie jullov",
       "dtstart": "20261223"
+    },
+    {
+      "summary": "Sanna doktorn (Magnus Sveinsson)",
+      "dtstart": "20261228T080000Z"
     }
   ]
 }
