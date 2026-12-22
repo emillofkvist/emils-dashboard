@@ -1,25 +1,21 @@
 {
-  "updated": "2026-12-21T22:34:01Z",
+  "updated": "2026-12-22T03:52:25Z",
   "events": [
     {
-      "summary": "Emil klipp",
-      "dtstart": "20270107T160000Z"
+      "summary": "Bonnie skola stängd",
+      "dtstart": "20270107"
     },
     {
       "summary": "Bonnie skola 08:30-10:00",
       "dtstart": "20261222T073000Z"
     },
     {
-      "summary": "Fyrverkerishow i Hyllinge",
-      "dtstart": "20261227T164500Z"
-    },
-    {
-      "summary": "Bonnie skola stängd",
-      "dtstart": "20270107"
-    },
-    {
       "summary": "KÄRL 2",
       "dtstart": "20261228T060000Z"
+    },
+    {
+      "summary": "Fyrverkerishow i Hyllinge",
+      "dtstart": "20261227T164500Z"
     },
     {
       "summary": "Sanna tandläkaren 10:30",
@@ -32,6 +28,14 @@
     {
       "summary": "Sanna doktorn (Magnus Sveinsson)",
       "dtstart": "20261228T080000Z"
+    },
+    {
+      "summary": "Isabelle konfirmation Torsdagsträff – terminsstart",
+      "dtstart": "20270121T153000Z"
+    },
+    {
+      "summary": "Emil klipp",
+      "dtstart": "20270107T160000Z"
     }
   ]
 }
