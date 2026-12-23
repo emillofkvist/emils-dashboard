@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T00:25:44Z",
+  "updated": "2026-12-23T07:10:41Z",
   "stocks": [
     {
       "symbol": "^OMX",
@@ -18,9 +18,9 @@
     {
       "symbol": "^IXIC",
       "name": "NASDAQ",
-      "current": 24745.98,
+      "current": 25017.28,
       "previous": 25017.28,
-      "change": -1.08
+      "change": 0.0
     },
     {
       "symbol": "^DJI",
