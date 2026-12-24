@@ -1,9 +1,13 @@
 {
-  "updated": "2026-12-24T02:31:14Z",
+  "updated": "2026-12-24T10:10:42Z",
   "events": [
     {
-      "summary": "Sanna doktorn (Magnus Sveinsson)",
-      "dtstart": "20261228T080000Z"
+      "summary": "Bonnie skola stängd",
+      "dtstart": "20270107"
+    },
+    {
+      "summary": "KÄRL 2",
+      "dtstart": "20261228T060000Z"
     },
     {
       "summary": "Emil klipp",
@@ -18,12 +22,8 @@
       "dtstart": "20261227T164500Z"
     },
     {
-      "summary": "Bonnie skola stängd",
-      "dtstart": "20270107"
-    },
-    {
-      "summary": "KÄRL 2",
-      "dtstart": "20261228T060000Z"
+      "summary": "Sanna doktorn (Magnus Sveinsson)",
+      "dtstart": "20261228T080000Z"
     }
   ]
 }
