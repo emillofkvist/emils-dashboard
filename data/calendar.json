@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-25T03:01:52Z",
+  "updated": "2026-12-25T10:19:56Z",
   "events": [
     {
-      "summary": "Bonnie skola stängd",
-      "dtstart": "20270107"
+      "summary": "Isabelle konfirmation Torsdagsträff – terminsstart",
+      "dtstart": "20270121T153000Z"
     },
     {
       "summary": "Emil klipp",
@@ -18,8 +18,8 @@
       "dtstart": "20261227T164500Z"
     },
     {
-      "summary": "Isabelle konfirmation Torsdagsträff – terminsstart",
-      "dtstart": "20270121T153000Z"
+      "summary": "Bonnie skola stängd",
+      "dtstart": "20270107"
     },
     {
       "summary": "Sanna doktorn (Magnus Sveinsson)",
