@@ -227,6 +227,15 @@ def fetch_bonnie_lunch(astorp_url):
 
     if not html:
         print("  Bonnie lunch: alla källor misslyckades", file=sys.stderr)
+        # Behåll senaste fungerande matsedel istället för att skriva över med tomt
+        try:
+            with open("data/bonnie-lunch.json") as pf:
+                prev = json.load(pf)
+            if prev.get("days"):
+                print("  Behåller tidigare matsedel (stale)", file=sys.stderr)
+                return prev
+        except Exception:
+            pass
         return {"updated": now_iso(), "days": [], "error": "Alla källor misslyckades"}
 
     days = parse_astorp_html(html)

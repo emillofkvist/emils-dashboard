@@ -1,5 +1,96 @@
 {
-  "updated": "2026-12-25T22:48:10Z",
-  "days": [],
-  "error": "Alla källor misslyckades"
+  "updated": "2026-12-26T02:35:17Z",
+  "days": [
+    {
+      "date": "2026-12-07",
+      "meals": [
+        "Pyttipanna med rhode island",
+        "Veg: Vegpytt med rhode island"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "meals": [
+        "Stekt panerad fisk med remouladsås samt kokt potatis",
+        "Veg: Vegbiff med remouladsås samt kokt potatis"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "meals": [
+        "Tomatsoppa med makaroner samt med hembakt bröd och pålägg",
+        "Veg: Tomatsoppa med makaroner samt med hembakt bröd och pålägg"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "meals": [
+        "Stekt kycklingfile med gräddsås, kokt potatis, brysselkål, rödkål och géle",
+        "Veg: Vegetarisk schnitzel med gräddsås, kokt potatis, brysselkål, rödkål och géle"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "meals": [
+        "Kebab i bröd samt couscous och vitlökssås",
+        "Veg: Vegetarisk kebab i bröd samt couscous och vitlökssås"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "meals": [
+        "Stekt falukorv med stuvade makaroner",
+        "Veg: Stekt vegkorv med stuvade makaroner"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "meals": [
+        "Fiskgratäng med kokt potatis",
+        "Veg: Qourngratäng med kokt potati"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "meals": [
+        "Cowboysoppa med hembakt bröd samt gräddfil",
+        "Veg: Vegetarisk cowboysoppa med hembakt bröd samt gräddfil"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "meals": [
+        "Kycklinggryta med soltorkade tomater samt kokt ris",
+        "Veg: Vegetarisk gryta med soltorkade tomater samt kokt ris"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "meals": [
+        "Hyllinge skolas julbord",
+        "Veg: Vegetariskt julbord"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "meals": [
+        "Pannbiff med stekt lök, potatis samt brunsås",
+        "Veg: Vegbollar med stekt lök, potatis samt brunsås"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "meals": [
+        "Köttbullar och makaroner",
+        "Veg: Vegetariska köttbullar med makaroner"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "meals": [
+        "GOD JUL",
+        "Veg: GOD JUL"
+      ]
+    }
+  ]
 }

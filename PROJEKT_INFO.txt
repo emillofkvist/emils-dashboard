@@ -103,6 +103,12 @@ CORS-PROXYER
 
 SENASTE ÄNDRINGAR
 -----------------
+  2026-12-26 (övervakningskontroll)
+  - FIX: scripts/fetch_data.py skrev över data/bonnie-lunch.json med tom lista när astorp.se
+    intermittent misslyckades från Actions (hände 25/12 10:20 och 22:48). Behåller nu senaste
+    fungerande matsedel. Filen återställd med färsk hämtning (13 dagar).
+  - API-STATUS: SMHI, elpris (96 poster), rss2json (SVT, DN, Macworld, TechCrunch, Verge),
+    Readability CDN OK. allorigins ger 522 och cors.eu.org 429 (påverkar bara fallbacks).
   2026-12-17 (övervakningskontroll)
   - GIT-FYND: HEAD detached från refs/heads/master; local master stod 5 commits bakom
     detached HEAD (037310f). Samma återkommande mönster. Fix: git branch -f master HEAD +
