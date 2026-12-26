@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T02:35:16Z",
+  "updated": "2026-12-26T02:56:12Z",
   "events": [
     {
       "summary": "KÄRL 2",
@@ -10,20 +10,20 @@
       "dtstart": "20261228T080000Z"
     },
     {
-      "summary": "Bonnie skola stängd",
-      "dtstart": "20270107"
-    },
-    {
       "summary": "Fyrverkerishow i Hyllinge",
       "dtstart": "20261227T164500Z"
     },
     {
-      "summary": "Emil klipp",
-      "dtstart": "20270107T160000Z"
+      "summary": "Bonnie skola stängd",
+      "dtstart": "20270107"
     },
     {
       "summary": "Isabelle konfirmation Torsdagsträff – terminsstart",
       "dtstart": "20270121T153000Z"
+    },
+    {
+      "summary": "Emil klipp",
+      "dtstart": "20270107T160000Z"
     }
   ]
 }
