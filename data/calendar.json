@@ -1,9 +1,9 @@
 {
-  "updated": "2027-01-01T16:39:29Z",
+  "updated": "2027-01-01T22:41:25Z",
   "events": [
     {
-      "summary": "Bonnie skola stängd",
-      "dtstart": "20270107"
+      "summary": "Emil klipp",
+      "dtstart": "20270107T160000Z"
     },
     {
       "summary": "Tema fest old",
@@ -14,8 +14,8 @@
       "dtstart": "20270121T153000Z"
     },
     {
-      "summary": "Emil klipp",
-      "dtstart": "20270107T160000Z"
+      "summary": "Bonnie skola stängd",
+      "dtstart": "20270107"
     }
   ]
 }
