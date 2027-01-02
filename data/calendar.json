@@ -1,9 +1,13 @@
 {
-  "updated": "2027-01-01T22:41:25Z",
+  "updated": "2027-01-02T03:23:51Z",
   "events": [
     {
       "summary": "Emil klipp",
       "dtstart": "20270107T160000Z"
+    },
+    {
+      "summary": "Bonnie skola stängd",
+      "dtstart": "20270107"
     },
     {
       "summary": "Tema fest old",
@@ -12,10 +16,6 @@
     {
       "summary": "Isabelle konfirmation Torsdagsträff – terminsstart",
       "dtstart": "20270121T153000Z"
-    },
-    {
-      "summary": "Bonnie skola stängd",
-      "dtstart": "20270107"
     }
   ]
 }
